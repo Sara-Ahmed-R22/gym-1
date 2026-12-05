@@ -1,0 +1,53 @@
+﻿@model EditPlanViewModel
+@{
+    ViewData["Title"] = "Plans";
+}
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Edit plan</h1>
+        <p class="page-sub">Changes apply to new memberships only.</p>
+    </div>
+</div>
+
+<form asp-action="Edit" method="post" class="card-r form-card">
+
+<div asp-validation-summary="ModelOnly" class="form-alert"></div>
+    <div class="form-section">
+        <div class="form-grid">
+            <div class="field full">
+                <label asp-for="name"></label>
+                <input asp-for="name" class="input-r" readonly />
+                <div class="field-hint">Plan names can't be changed.</div>
+
+            </div>
+            <div class="field">
+                <label asp-for="price"></label>
+                <div class="input-group-r">
+                    <input asp-for="price" type="number" class="input-r" />
+                    <span class="addon">EGP</span>
+<span asp-validation-for="price" class="text text-danger"></span>
+
+                </div>
+            </div>
+            <div class="field">
+                <label asp-for="durationDays"></label>
+                <div class="input-group-r">
+                    <input asp-for="durationDays" type="number" class="input-r" />
+                    <span class="addon">days</span>
+<span asp-validation-for="durationDays" class="text text-danger"></span>
+
+                </div>
+            </div>
+            <div class="field full">
+                <label asp-for="description"></label>
+                <textarea asp-for="description" class="input-r" rows="4"></textarea>
+<span asp-validation-for="description" class="text text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
+    </div>
+</form>
