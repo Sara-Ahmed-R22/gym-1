@@ -15,15 +15,15 @@ namespace gym_1
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            //// Add services to the container.
-            //builder.Services.AddControllersWithViews();
-            //builder.Services.AddDbContext<GymDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-            //builder.Services.AddScoped<IPlanRepository, PlanRepository>();
-            //builder.Services.AddScoped<ImembershipRepository, membershipRepository>();
-            //builder.Services.AddScoped<IMemberRepository, memberRepository > ();
+            // Add services to the container.
+            builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<GymDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<ImembershipRepository, membershipRepository>();
+            builder.Services.AddScoped<IMemberRepository, memberRepository>();
 
-            //builder.Services.AddScoped<IPlanServices, PlanService>();
-            //builder.Services.AddScoped<ImemberServices, memberService>();
+            builder.Services.AddScoped<IPlanServices, PlanService>();
+            builder.Services.AddScoped<ImemberServices, memberService>();
 
 
             var app = builder.Build();

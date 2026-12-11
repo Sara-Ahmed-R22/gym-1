@@ -21,5 +21,10 @@ namespace gym_1.Repositories.Classes
                 .AsNoTracking()
                 .ToListAsync(ct);
         }
+
+        public async Task<member?> GetByIdAsync(int id ,CancellationToken ct = default)
+        {
+            return await dbContext.Members.FindAsync(id, ct);
+        }
     }
 }
