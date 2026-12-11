@@ -8,8 +8,8 @@ namespace gym_1.Repositories.Classes
 {
     public class membershipRepository : ImembershipRepository
     {
-        public readonly GymDbContext dbContext;
-         public membershipRepository(GymDbContext dbContext)
+        private GymDbContext dbContext;
+        public membershipRepository(GymDbContext dbContext)
         {
             this.dbContext = dbContext;
         }

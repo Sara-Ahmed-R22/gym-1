@@ -1,6 +1,6 @@
 ﻿@model EditPlanViewModel
 @{
-    ViewData["Title"] = "Plans";
+    ViewData["Title"] = "Edit Plans";
 }
 <div class="page-head">
     <div>
@@ -50,4 +50,8 @@
         <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
         <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
     </div>
-</form>
+</form> 
+
+@section Scripts{
+    <partial name ="_ValidationScriptsPatrtial"/>
+}
