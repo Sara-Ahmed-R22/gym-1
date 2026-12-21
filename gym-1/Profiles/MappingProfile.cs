@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using gym_1.Entities;
 using gym_1.ViewsModels.Member;
+using gym_1.ViewsModels.MemberShip;
 using GymManagement.ViewModels.Members;
 
 namespace gym_1.Profiles
@@ -9,6 +10,7 @@ namespace gym_1.Profiles
     {
         public MappingProfile(){
             memebermapping();
+            membershipmapping();
         }
         private void memebermapping()
         {
@@ -37,6 +39,17 @@ namespace gym_1.Profiles
                 D.Address.Country = S.City;
                     D.UpdatedAt = DateTime.Now;
                 });
+        }
+
+        private void membershipmapping()
+        {
+            CreateMap<MemberShip, MembershipViewModel>()
+                .ForMember(D => D.MemberName, opt => opt.MapFrom(S => S.member.Name))
+                .ForMember(D => D.PlanName, opt => opt.MapFrom(S => S.plan.name));
+
+            CreateMap<member, MembersSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+
         }
     }
    

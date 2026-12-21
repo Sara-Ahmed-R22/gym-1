@@ -2,6 +2,7 @@
 using gym_1.Entities;
 using gym_1.Repositories.Interface;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace gym_1.Repositories.Classes
 {
@@ -13,9 +14,10 @@ namespace gym_1.Repositories.Classes
         {
             this.dbContext = dbContext;
         }
-        public async Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default)
+        public async Task<IEnumerable<Plan>> GetAllAsync(Expression<Func<Plan, bool>>? exp, CancellationToken ct = default)
         {
-            return await dbContext.Plans.AsNoTracking().ToListAsync();
+            return exp is null ? await dbContext.Plans.AsNoTracking().ToListAsync()
+            : await dbContext.Plans.AsNoTracking().Where(exp).ToListAsync(ct);
         }
 
         public async Task<Plan> GetByIdAsync(int id, CancellationToken ct = default)

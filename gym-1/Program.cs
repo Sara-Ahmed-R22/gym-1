@@ -12,7 +12,7 @@ namespace gym_1
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -25,13 +25,17 @@ namespace gym_1
 
             builder.Services.AddScoped<IPlanServices, PlanService>();
             builder.Services.AddScoped<ImemberServices, memberService>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddAutoMapper(o =>
             {
                 o.AddProfile(new MappingProfile());
             });
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
 
             var app = builder.Build();
+
+           await app.migrateAndSeedAsync();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

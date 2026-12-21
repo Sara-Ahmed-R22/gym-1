@@ -1,11 +1,12 @@
 ﻿using gym_1.Entities;
+using gym_1.Repositories.Interface;
 using System.Linq.Expressions;
 
 namespace gym_1.Repositories.@interface
 {
-    public interface ImembershipRepository
+    public interface ImembershipRepository : IGenericRepository<MemberShip>
     {
-        Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> expression, CancellationToken ct = default);
-
+       Task<IEnumerable<MemberShip>> GetMembershipsWithMemberAndPlanAsync(Expression<Func<MemberShip, bool>>? exp=null, CancellationToken ct = default);
+        Task<DateTime?> GetLastEndDateAsync(int memberId,DateTime now, CancellationToken ct = default);
     }
 }
